@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="meta-title">К первообразу — Иконописная мастерская (рукописные иконы и иконостасы)</title>
+  <meta id="meta-description" name="description" content="Иконописная мастерская «К Первообразу» (Ульяна Чуприк, г. Брянск, ул. Ульянова, д. 11). Тел.: +7 (920) 840-80-78, email: kpervoobrazu@yandex.ru. Рукописные иконы, иконостасы, пожизненная гарантия, сертификат качества, доставка по России." />
+
+  <!-- Шрифты Cormorant Garamond и Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF4EA',
+            ivoryLight: '#FDF9F3',
+            beige: '#D9C9B6',
+            beigeSoft: '#EFE4D6',
+            coffee: '#6B4E3D',
+            coffeeDark: '#4A3528',
+            coffeeMuted: '#856A5A',
+            wine: '#722F37',
+            wineHover: '#592229',
+            goldAccent: '#B5945B'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FBF4EA;
+      color: #4A3528;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Овальные кнопки референса дизайна */
+    .btn-wine {
+      background-color: #722F37;
+      color: #FBF4EA;
+      border-radius: 9999px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .btn-wine:hover {
+      background-color: #592229;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(114, 47, 55, 0.22);
+    }
+
+    .btn-outline-coffee {
+      background-color: transparent;
+      color: #4A3528;
+      border: 1px solid #6B4E3D;
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+    .btn-outline-coffee:hover {
+      background-color: #EFE4D6;
+      border-color: #4A3528;
+    }
+
+    /* Рамка-слот для фото в стиле Tilda (БЕЗ выдуманных картинок) */
+    .tilda-photo-slot {
+      background: linear-gradient(145deg, #F4EAE0 0%, #E7D6C3 100%);
+      border: 1.5px dashed #7D6150;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #4A3528;
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+    .tilda-photo-slot::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(107, 78, 61, 0.25);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .tilda-photo-slot:hover {
+      border-color: #722F37;
+      background: linear-gradient(145deg, #EFE2D2 0%, #DFCBB2 100%);
+    }
+
+    /* Декоративный разделитель с ромбом как в референсе */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0.7rem auto 1.4rem;
+      max-width: 240px;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: #B5945B;
+      opacity: 0.65;
+    }
+    .ornament-diamond {
+      width: 7px;
+      height: 7px;
+      background-color: #722F37;
+      transform: rotate(45deg);
+    }
+
+    /* Выпадающее меню каталога */
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.18s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-wine selection:text-ivory">
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ КОНТАКТОВ И ЭКСПОРТА В TILDA -->
+  <div class="bg-coffeeDark text-ivory/95 text-xs py-2 px-4 border-b border-coffee">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <span>Россия, 241035, г. Брянск, ул. Ульянова, д. 11</span>
+        <span class="hidden md:inline text-beige/50">|</span>
+        <span class="hidden sm:inline text-beige">Ульяна Чуприк</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <a href="tel:+79208408078" class="hover:text-beige font-medium transition">+7 920 840 80 78</a>
+        <a href="mailto:kpervoobrazu@yandex.ru" class="hidden sm:inline hover:text-beige transition">kpervoobrazu@yandex.ru</a>
+        <button type="button" data-action="open-tilda-modal" class="bg-wine hover:bg-wineHover text-ivory px-3 py-1 rounded-full text-[11px] font-medium transition cursor-pointer">
+          Как добавить в Tilda / CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ШАПКА НАВИГАЦИИ: Главная, Магазин, О нашей мастерской, Контакты, Доставка -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-beige">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Логотип «К первообразу» -->
+        <button type="button" data-action="nav" data-path="/" class="flex items-center gap-3 text-left group cursor-pointer">
+          <svg class="w-10 h-10 text-coffee shrink-0 group-hover:text-wine transition" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 4V36M12 13H28M15 8H25M14 27L26 23" stroke-linecap="round"/>
+            <circle cx="20" cy="4" r="1.5" fill="currentColor"/>
+            <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
+            <circle cx="28" cy="13" r="1.5" fill="currentColor"/>
+            <circle cx="20" cy="36" r="1.5" fill="currentColor"/>
+          </svg>
+          <div>
+            <div class="font-serif text-xl sm:text-2xl font-semibold tracking-wider uppercase text-coffeeDark leading-none">
+              К первообразу
+            </div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-coffeeMuted mt-1">
+              Иконописная мастерская
+            </div>
+          </div>
+        </button>
+
+        <!-- Основное меню в точности как на kpervoobrazy.ru -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-coffeeDark" aria-label="Основная навигация">
+          <button type="button" data-action="nav" data-path="/" class="nav-link hover:text-wine transition py-1 cursor-pointer" data-nav-path="/">Главная</button>
+
+          <div class="relative nav-dropdown py-2">
+            <button type="button" data-action="nav" data-path="/catalog/" class="nav-link hover:text-wine transition py-1 inline-flex items-center gap-1 cursor-pointer" data-nav-path="/catalog/">
+              <span>Магазин</span>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="nav-dropdown-menu absolute left-0 top-full w-80 bg-ivoryLight border border-beige rounded-xl shadow-xl p-2.5 z-50">
+              <div class="text-[10px] uppercase tracking-wider text-coffeeMuted px-3 py-1.5 border-b border-beige/60 mb-1">
+                Категории икон (kpervoobrazy.ru)
+              </div>
+              <div id="header-dropdown-categories" class="space-y-0.5 max-h-[68vh] overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <button type="button" data-action="nav" data-path="/o-masterskoj/" class="nav-link hover:text-wine transition py-1 cursor-pointer" data-nav-path="/o-masterskoj/">О нашей мастерской</button>
+          <button type="button" data-action="nav" data-path="/kontakty/" class="nav-link hover:text-wine transition py-1 cursor-pointer" data-nav-path="/kontakty/">Контакты</button>
+          <button type="button" data-action="nav" data-path="/dostavka-i-oplata/" class="nav-link hover:text-wine transition py-1 cursor-pointer" data-nav-path="/dostavka-i-oplata/">Доставка</button>
+          <button type="button" data-action="open-tilda-modal" class="nav-link text-wine hover:underline transition py-1 cursor-pointer">Tilda</button>
+        </nav>
+
+        <!-- Кнопки справа: Избранное, Корзина, ЗАКАЗАТЬ, Бургер -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button type="button" data-action="nav" data-path="/izbrannoe/" class="relative p-2.5 rounded-full border border-beige hover:bg-beigeSoft text-coffeeDark transition cursor-pointer" title="Отложенные иконы" aria-label="Отложенные иконы">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            <span id="header-wishlist-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-coffee text-ivory text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button type="button" data-action="open-cart" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full border border-beige hover:bg-beigeSoft text-coffeeDark transition cursor-pointer" title="Открыть корзину" aria-label="Открыть корзину">
+            <svg class="w-5 h-5 text-wine" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span id="header-cart-badge" class="bg-wine text-ivory text-xs font-semibold px-2 py-0.5 rounded-full">0</span>
+            <span id="header-cart-sum" class="hidden xl:inline text-xs font-semibold text-coffeeDark">0 ₽</span>
+          </button>
+
+          <button type="button" data-action="open-order-modal" data-order-subject="Заказ с шапки сайта (kpervoobrazy.ru)" class="hidden sm:inline-flex btn-wine px-5 py-2.5 text-xs">
+            ЗАКАЗАТЬ
+          </button>
+
+          <button type="button" data-action="toggle-mobile-menu" class="lg:hidden p-2.5 rounded-lg border border-beige hover:bg-beigeSoft text-coffeeDark cursor-pointer" aria-label="Открыть меню">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivoryLight border-t border-beige px-4 pt-3 pb-6 space-y-3 shadow-lg">
+      <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+        <button type="button" data-action="nav" data-path="/" class="p-2.5 rounded-lg bg-ivory border border-beige/70 text-left cursor-pointer">Главная</button>
+        <button type="button" data-action="nav" data-path="/catalog/" class="p-2.5 rounded-lg bg-ivory border border-beige/70 text-left font-semibold text-wine cursor-pointer">Магазин / Каталог</button>
+        <button type="button" data-action="nav" data-path="/o-masterskoj/" class="p-2.5 rounded-lg bg-ivory border border-beige/70 text-left cursor-pointer">О нашей мастерской</button>
+        <button type="button" data-action="nav" data-path="/kontakty/" class="p-2.5 rounded-lg bg-ivory border border-beige/70 text-left cursor-pointer">Контакты</button>
+        <button type="button" data-action="nav" data-path="/dostavka-i-oplata/" class="p-2.5 rounded-lg bg-ivory border border-beige/70 text-left cursor-pointer">Доставка</button>
+        <button type="button" data-action="nav" data-path="/izbrannoe/" class="p-2.5 rounded-lg bg-ivory border border-beige/70 text-left cursor-pointer">Отложенные</button>
+      </div>
+      <div class="border-t border-beige pt-3">
+        <div class="text-[10px] uppercase tracking-wider text-coffeeMuted mb-2">Категории икон:</div>
+        <div id="mobile-categories-list" class="grid grid-cols-1 gap-1 text-xs"></div>
+      </div>
+      <button type="button" data-action="open-tilda-modal" class="btn-outline-coffee w-full py-2.5 text-xs">
+        Инструкция: как перенести в Tilda
+      </button>
+      <button type="button" data-action="open-order-modal" data-order-subject="Заказ с мобильного меню" class="btn-wine w-full py-3 text-xs">
+        ЗАКАЗАТЬ
+      </button>
+    </div>
+  </header>
+
+  <!-- ХЛЕБНЫЕ КРОШКИ -->
+  <div id="breadcrumbs-strip" class="hidden bg-beigeSoft/65 border-b border-beige/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <nav id="breadcrumbs-list" aria-label="Хлебные крошки" class="flex flex-wrap items-center gap-2 text-xs text-coffeeMuted"></nav>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЙ КОНТЕЙНЕР СТРАНИЦ -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- ПОДВАЛ САЙТА -->
+  <footer class="bg-coffeeDark text-ivory/90 border-t border-coffee mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-coffee/70">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <svg class="w-9 h-9 text-beige shrink-0" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 4V36M12 13H28M15 8H25M14 27L26 23" stroke-linecap="round"/>
+              <circle cx="20" cy="4" r="1.5" fill="currentColor"/>
+              <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
+              <circle cx="28" cy="13" r="1.5" fill="currentColor"/>
+              <circle cx="20" cy="36" r="1.5" fill="currentColor"/>
+            </svg>
+            <div>
+              <div class="font-serif text-xl uppercase tracking-wider text-ivory">К первообразу</div>
+              <div class="text-[10px] tracking-[0.18em] uppercase text-beige">Иконописная мастерская</div>
+            </div>
+          </div>
+          <p class="text-xs text-ivory/80 leading-relaxed">
+            Ульяна Чуприк. Сайт находится в разработке, но все контакты актуальны.
+          </p>
+          <div class="text-xs space-y-1 pt-1">
+            <div>Адрес: <span class="text-ivory">Россия, 241035, г. Брянск, ул. Ульянова, д. 11</span></div>
+            <div>Тел.: <a href="tel:+79208408078" class="text-beige hover:underline font-medium">+7 (920) 840-80-78</a></div>
+            <div>Email: <a href="mailto:kpervoobrazu@yandex.ru" class="text-beige hover:underline">kpervoobrazu@yandex.ru</a></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-lg uppercase tracking-wider text-beige mb-3">Категории икон</h3>
+          <ul id="footer-categories-list" class="space-y-1.5 text-xs text-ivory/80"></ul>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-lg uppercase tracking-wider text-beige mb-3">Разделы сайта</h3>
+          <ul class="space-y-1.5 text-xs text-ivory/80">
+            <li><button type="button" data-action="nav" data-path="/" class="hover:text-beige transition cursor-pointer">Главная</button></li>
+            <li><button type="button" data-action="nav" data-path="/catalog/" class="hover:text-beige transition cursor-pointer">Магазин</button></li>
+            <li><button type="button" data-action="nav" data-path="/o-masterskoj/" class="hover:text-beige transition cursor-pointer">О нашей мастерской</button></li>
+            <li><button type="button" data-action="nav" data-path="/kontakty/" class="hover:text-beige transition cursor-pointer">Контакты</button></li>
+            <li><button type="button" data-action="nav" data-path="/dostavka-i-oplata/" class="hover:text-beige transition cursor-pointer">Доставка</button></li>
+            <li><button type="button" data-action="open-tilda-modal" class="hover:text-beige transition cursor-pointer">Как перенести в Tilda</button></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-serif text-lg uppercase tracking-wider text-beige mb-3">Гарантии и заказ</h3>
+          <ul class="space-y-1.5 text-xs text-ivory/80">
+            <li>✦ Даем пожизненную гарантию на иконы</li>
+            <li>✦ К каждому образу прилагается сертификат качества</li>
+            <li>✦ Натуральные материалы по старинной технологии</li>
+            <li>✦ Индивидуальный подход к каждому клиенту</li>
+          </ul>
+          <button type="button" data-action="open-order-modal" data-order-subject="Заявка из подвала сайта" class="btn-wine w-full py-2.5 text-xs mt-2">
+            ЗАКАЗАТЬ
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-ivory/65">
+        <div>Россия, 241035, г. Брянск, ул. Ульянова, д. 11 • kpervoobrazy.ru</div>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" data-action="open-privacy-modal" class="hover:text-beige underline cursor-pointer">Политика конфиденциальности</button>
+          <button type="button" data-action="open-tilda-modal" class="hover:text-beige underline cursor-pointer">Экспорт и инструкция для Tilda</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ВЫДВИЖНАЯ КОРЗИНА -->
+  <div id="cart-overlay" data-action="close-cart" class="fixed inset-0 bg-coffeeDark/60 z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-ivory shadow-2xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col border-l border-beige">
+    <div class="px-6 py-4 bg-beigeSoft border-b border-beige flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-2xl text-coffeeDark">Корзина</h2>
+        <p class="text-xs text-coffeeMuted">Иконописная мастерская «К первообразу»</p>
+      </div>
+      <button type="button" data-action="close-cart" class="p-2 rounded-full hover:bg-beige text-coffeeDark cursor-pointer" aria-label="Закрыть корзину">✕</button>
+    </div>
+    <div id="cart-drawer-content" class="flex-1 overflow-y-auto p-6 space-y-5"></div>
+  </aside>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ЗАКАЗАТЬ -->
+  <div id="order-modal" class="fixed inset-0 bg-coffeeDark/65 z-50 hidden items-center justify-center p-4">
+    <div class="bg-ivory border border-beige rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button type="button" data-action="close-order-modal" class="absolute top-4 right-4 p-2 rounded-full hover:bg-beigeSoft text-coffeeDark cursor-pointer" aria-label="Закрыть окно">✕</button>
+      <div class="text-center mb-5">
+        <div class="text-[11px] uppercase tracking-[0.2em] text-wine font-semibold mb-1">Иконописная мастерская «К первообразу»</div>
+        <h3 id="order-modal-title" class="font-serif text-3xl text-coffeeDark">Заполните форму</h3>
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+        <p class="text-xs text-coffeeMuted">И мы обязательно свяжемся с вами. Контактный телефон: +7 (920) 840-80-78, email: kpervoobrazu@yandex.ru.</p>
+      </div>
+
+      <form id="order-modal-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-coffeeDark mb-1">Name *</label>
+          <input type="text" name="name" required placeholder="Ваше имя" class="w-full px-4 py-2.5 rounded-xl bg-ivoryLight border border-beige focus:border-wine focus:outline-none text-xs" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-coffeeDark mb-1">Phone +7 *</label>
+            <input type="tel" name="phone" required placeholder="+7 (920) 000-00-00" class="w-full px-4 py-2.5 rounded-xl bg-ivoryLight border border-beige focus:border-wine focus:outline-none text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-coffeeDark mb-1">Email</label>
+            <input type="email" name="email" placeholder="name@example.ru" class="w-full px-4 py-2.5 rounded-xl bg-ivoryLight border border-beige focus:border-wine focus:outline-none text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-coffeeDark mb-1">Comments</label>
+          <textarea id="order-modal-comment" name="comment" rows="3" placeholder="Укажите название образа, размер (например, 21×17 или 40×30) или пожелания..." class="w-full px-4 py-2.5 rounded-xl bg-ivoryLight border border-beige focus:border-wine focus:outline-none text-xs"></textarea>
+        </div>
+        <label class="flex items-start gap-2 text-[11px] text-coffeeMuted cursor-pointer">
+          <input type="checkbox" required checked class="mt-0.5 accent-wine" />
+          <span>Согласен на обработку персональных данных согласно Политике конфиденциальности.</span>
+        </label>
+        <button type="submit" class="btn-wine w-full py-3.5 text-xs">Send</button>
+      </form>
+
+      <div id="order-modal-success" class="hidden text-center py-6 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-wine/15 text-wine mx-auto flex items-center justify-center text-xl font-bold">✓</div>
+        <h4 class="font-serif text-2xl text-coffeeDark">Заявка отправлена</h4>
+        <p class="text-xs text-coffeeMuted">Мы свяжемся с вами по указанным контактам. Также можно позвонить по телефону +7 (920) 840-80-78 или написать на kpervoobrazu@yandex.ru.</p>
+        <button type="button" data-action="close-order-modal" class="btn-outline-coffee px-6 py-2 text-xs">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ИНСТРУКЦИЯ ПО ПЕРЕНОСУ В TILDA И ЭКСПОРТ -->
+  <div id="tilda-modal" class="fixed inset-0 bg-coffeeDark/65 z-50 hidden items-center justify-center p-4">
+    <div class="bg-ivory border border-beige rounded-2xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button type="button" data-action="close-tilda-modal" class="absolute top-4 right-4 p-2 rounded-full hover:bg-beigeSoft text-coffeeDark cursor-pointer" aria-label="Закрыть">✕</button>
+
+      <span class="inline-block bg-wine/10 text-wine text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+        Перенос и доработка в Tilda Publishing
+      </span>
+      <h3 class="font-serif text-3xl text-coffeeDark">Как добавить этот сайт в Tilda, поправить и вставить фото</h3>
+      <p class="text-xs text-coffeeMuted mt-1 mb-5">
+        Ниже приведена подробная пошаговая инструкция для Тильды, а также выгрузка CSV-каталога и SEO/LSI-данных для быстрого переноса.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <button type="button" data-action="download-csv" class="btn-wine py-3 px-4 text-[11px]">
+          Скачать каталог товаров (.CSV)
+        </button>
+        <button type="button" data-action="download-seo" class="btn-outline-coffee py-3 px-4 text-[11px]">
+          Скачать SEO и LSI (.TXT)
+        </button>
+        <button type="button" data-action="copy-tilda-guide" class="btn-outline-coffee py-3 px-4 text-[11px]">
+          Скопировать инструкцию
+        </button>
+      </div>
+
+      <div id="tilda-guide-modal-text" class="space-y-4 text-xs text-coffeeDark leading-relaxed">
+        <div class="bg-ivoryLight border border-beige rounded-xl p-4 space-y-1.5">
+          <h4 class="font-serif text-xl text-coffeeDark">1. Как добавить этот прототип в ваш аккаунт Tilda</h4>
+          <p class="text-coffeeMuted">
+            Важно понимать: готовый HTML-файл из редактора в Tilda нельзя «импортировать одной кнопкой» как готовый сайт в Zero Block, но вы можете перенести его двумя удобными способами:
+            <strong>Способ А (быстрый каталог + страницы):</strong> скачайте <code>.CSV</code> с товарами, загрузите в «Каталог товаров» Tilda (раздел «Товары» → «Импорт CSV»), а текстовые страницы соберите из стандартных блоков Tilda.
+            <strong>Способ Б (точечная вставка кода/блоков):</strong> в Tilda на нужной странице нажмите «Добавить блок» → выберите блок из категории «Другое» → <code>T123</code> («HTML-код») для вставки отдельных кастомных элементов или используйте готовые блоки Tilda с текстами и SEO-настройками из этого прототипа.
+          </p>
+        </div>
+
+        <div class="bg-ivoryLight border border-beige rounded-xl p-4 space-y-1.5">
+          <h4 class="font-serif text-xl text-coffeeDark">2. Настройка дизайна и шрифтов в Tilda (как на макете)</h4>
+          <p class="text-coffeeMuted">
+            В проекте Tilda откройте <em>Настройки сайта → Шрифты и цвета</em>:
+            заголовки — <strong>Cormorant Garamond</strong>, основной текст и кнопки — <strong>Montserrat</strong>.
+            Цвета: фон <code>#FBF4EA</code>, карточки и плашки <code>#EFE4D6</code> / <code>#D9C9B6</code>, текст <code>#4A3528</code>, кнопки <code>#722F37</code> (скругление кнопок 30px).
+          </p>
+        </div>
+
+        <div class="bg-ivoryLight border border-beige rounded-xl p-4 space-y-1.5">
+          <h4 class="font-serif text-xl text-coffeeDark">3. Как вставить фотографии икон и поправить тексты</h4>
+          <p class="text-coffeeMuted">
+            В этом прототипе вместо фотографий стоят рамки-слоты (<code>[ СЛОТ ДЛЯ ФОТО ... ]</code>). Когда перенесете карточки и разделы в Tilda:
+            откройте каждую карточку товара в каталоге Tilda, нажмите «Загрузить фото» и добавьте реальное фото иконы (одинаковое соотношение сторон, без лишнего текста поверх образа), при необходимости скорректируйте размер, материалы или цену и нажмите «Опубликовать».
+          </p>
+        </div>
+
+        <div class="bg-beigeSoft border border-beige rounded-xl p-4 space-y-1.5">
+          <h4 class="font-serif text-xl text-coffeeDark">4. Прописка SEO и LSI на страницах Tilda</h4>
+          <p class="text-coffeeMuted">
+            Для каждой страницы в Tilda откройте <em>Настройки страницы → SEO</em> и скопируйте туда <strong>Title</strong>, <strong>Description</strong> и <strong>ЧПУ URL</strong> из блока «SEO-паспорт страницы» внизу экрана, а LSI-фразы добавьте в текстовые блоки описания категорий и статей.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ -->
+  <div id="privacy-modal" class="fixed inset-0 bg-coffeeDark/65 z-50 hidden items-center justify-center p-4">
+    <div class="bg-ivory border border-beige rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button type="button" data-action="close-privacy-modal" class="absolute top-4 right-4 p-2 rounded-full hover:bg-beigeSoft text-coffeeDark cursor-pointer">✕</button>
+      <h3 class="font-serif text-2xl text-coffeeDark mb-3">Политика конфиденциальности</h3>
+      <div class="text-xs text-coffeeMuted space-y-2.5 leading-relaxed">
+        <p>Иконописная мастерская «К первообразу» (kpervoobrazy.ru, Россия, 241035, г. Брянск, ул. Ульянова, д. 11, руководитель Ульяна Чуприк) обрабатывает контактные данные клиентов исключительно для обратной связи, расчета стоимости написания икон и доставки заказов.</p>
+        <p>Контакты мастерской: телефон +7 (920) 840-80-78, электронная почта kpervoobrazu@yandex.ru.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- УВЕДОМЛЕНИЕ-ТОСТ (ВМЕСТО alert()) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-coffeeDark text-ivory text-xs px-4 py-3 rounded-xl shadow-2xl border border-beige/40"></div>
+
+  <!-- ПРИЛОЖЕНИЕ И ЛОГИКА -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. ДАННЫЕ С kpervoobrazy.ru И ИЗ ТАБЛИЦ/ДОКУМЕНТОВ (БЕЗ ВЫДУМАННЫХ ФОТО)
+      // =========================================================================
+      const WORKSHOP_INFO = {
+        brandName: 'К первообразу',
+        subtitle: 'Иконописная мастерская',
+        owner: 'Ульяна Чуприк',
+        phoneDisplay: '+7 (920) 840-80-78',
+        phoneRaw: '+79208408078',
+        email: 'kpervoobrazu@yandex.ru',
+        address: 'Россия, 241035, г. Брянск, ул. Ульянова, д. 11',
+        devNote: 'Сайт находится в разработке, но все контакты актуальны.',
+        aboutText:
+          'Здравствуйте! Меня зовут Ульяна Чуприк. Я пишу иконы уже более 20 лет. Основам иконописи я обучалась в иконописной школе при МДА (Сергиев Посад), получив предварительно благословение заниматься иконописью от своего духовника о. Антония из Оптиной пустыни. Сейчас работаю со своими учениками, которые помогают выполнять большие работы, такие как иконостасы и храмовые иконы. Они все тоже очень любят свое дело. К работе подходим с молитвой: вдумчиво и трепетно. В самой мастерской царит творческая, дружелюбная и радостная атмосфера. Мы всегда рады сотрудничеству и общению с новыми людьми!)'
+      };
+
+      const CATEGORIES = [
+        {
+          slug: 'bogorodichnye',
+          name: 'Богородицы',
+          shortTitle: 'Богородицы',
+          sizeLabel: 'Размер от 21 см х 17 см',
+          priceLabel: 'от 15 000₽',
+          slotHint: 'Фото иконы Божией Матери (слот для Tilda)',
+          tildaBlock: 'ST300N / T585',
+          seo: {
+            title: 'Иконы Божией Матери рукописные — купить икону Богородицы | К первообразу',
+            description: 'Рукописные иконы Божией Матери от мастерской «К первообразу» (г. Брянск): Ярославская, Семистрельная, Игоревская, Казанская, Млекопитательница, Владимирская. Натуральные материалы, сусальное золото, доставка по России.',
+            h1: 'Иконы Божией Матери',
+            lsi: ['икона Божией Матери купить', 'рукописная икона Богородицы', 'икона на липовой доске', 'сусальное золото', 'меловой левкас', 'натуральные пигменты', 'дубовые шпонки', 'православная икона на заказ']
+          },
+          description:
+            'Рукописные иконы Божией Матери по каноническим изводам: на липовой доске с дубовыми шпонками, меловым левкасом, натуральными пигментами и сусальным золотом.'
+        },
+        {
+          slug: 'ikonostasy',
+          name: 'Иконостасы',
+          shortTitle: 'Иконостасы',
+          sizeLabel: 'По договоренности',
+          priceLabel: 'По договоренности',
+          slotHint: 'Фото иконостаса для храма или придела (слот для Tilda)',
+          tildaBlock: 'T228 / Zero Block',
+          seo: {
+            title: 'Иконостасы для храмов и приделов на заказ | Иконописная мастерская «К первообразу»',
+            description: 'Создание и написание иконостасов для храмов и часовен мастерской Ульяны Чуприк «К первообразу». Работаем с учениками над большими храмовыми проектами по канонам и старинным технологиям.',
+            h1: 'Иконостасы',
+            lsi: ['иконостас для храма на заказ', 'храмовый иконостас', 'написание икон для иконостаса', 'канонический иконостас', 'мастерская иконописи Брянск', 'пожизненная гарантия', 'сертификат качества']
+          },
+          description:
+            'Выполнение иконостасов для храмов, часовен и молельных комнат. Ульяна Чуприк и ученики мастерской работают над большими проектами вдумчиво и трепетно.'
+        },
+        {
+          slug: 'hramovye-ikony',
+          name: 'Храмовые иконы',
+          shortTitle: 'Храмовые иконы',
+          sizeLabel: 'Размер от 30 см х 40 см',
+          priceLabel: 'от 25 000₽',
+          slotHint: 'Фото храмовой иконы большого формата (слот для Tilda)',
+          tildaBlock: 'ST300N',
+          seo: {
+            title: 'Храмовые иконы на заказ от 25 000 ₽ | Мастерская «К первообразу»',
+            description: 'Храмовые рукописные иконы размером от 30 см х 40 см. Липовая доска, дубовые шпонки, меловой левкас, сусальное золото и натуральные пигменты. Пожизненная гарантия и сертификат качества.',
+            h1: 'Храмовые иконы',
+            lsi: ['храмовая икона на заказ', 'большая рукописная икона', 'икона для храма', 'сусальное золото', 'липовая доска с шпонками', 'сертификат качества']
+          },
+          description:
+            'Храмовые иконы от 30 см × 40 см и крупнее — для храмов, приделов и торжественных пожертвований.'
+        },
+        {
+          slug: 'imennye-ikony',
+          name: 'Именные иконы',
+          shortTitle: 'Именные иконы',
+          sizeLabel: 'Размер от 21 см х 17 см',
+          priceLabel: 'от 14 000₽',
+          slotHint: 'Фото именной иконы святого покровителя (слот для Tilda)',
+          tildaBlock: 'ST300N',
+          seo: {
+            title: 'Именные иконы на заказ от 14 000 ₽ | Иконописная мастерская «К первообразу»',
+            description: 'Рукописные именные иконы святых покровителей размером от 21 см х 17 см. Натуральные материалы по старинной технологии, индивидуальный подход, доставка по России.',
+            h1: 'Именные иконы',
+            lsi: ['именная икона на заказ', 'икона святого покровителя', 'подарок на крестины', 'рукописная икона', 'меловой левкас']
+          },
+          description:
+            'Именные иконы святых небесных покровителей размером от 21 см × 17 см — для крестин, дня тезоименитства и домашнего моления.'
+        },
+        {
+          slug: 'miniatyury',
+          name: 'Миниатюры',
+          shortTitle: 'Миниатюры',
+          sizeLabel: 'Размер 10 см х 9,5 см - 20 см х 16 см',
+          priceLabel: 'от 5 000₽',
+          slotHint: 'Фото иконы-миниатюры (слот для Tilda)',
+          tildaBlock: 'ST300N',
+          seo: {
+            title: 'Иконы миниатюры рукописные от 5 000 ₽ | К первообразу',
+            description: 'Рукописные иконы-миниатюры размером от 10 см х 9,5 см до 20 см х 16 см. Тонкая работа по старинной технологии, натуральные пигменты и сусальное золото.',
+            h1: 'Миниатюры',
+            lsi: ['икона миниатюра', 'маленькая рукописная икона', 'дорожная икона', 'икона в подарок']
+          },
+          description:
+            'Иконы-миниатюры формата от 10 см × 9,5 см до 20 см × 16 см — бережная тонкая работа по старинной технологии.'
+        },
+        {
+          slug: 'ikony-spasitelya',
+          name: 'Иконы Спасителя',
+          shortTitle: 'Иконы Спасителя',
+          sizeLabel: 'Размер от 21 см х 17 см',
+          priceLabel: 'от 14 000₽',
+          slotHint: 'Фото образа Господа Вседержителя / Спасителя (слот для Tilda)',
+          tildaBlock: 'ST300N',
+          seo: {
+            title: 'Иконы Спасителя рукописные от 14 000 ₽ | К первообразу',
+            description: 'Рукописные иконы Господа Вседержителя и Спаса Нерукотворного от мастерской «К первообразу». Липовая доска, натуральные пигменты, пожизненная гарантия.',
+            h1: 'Иконы Спасителя',
+            lsi: ['икона Спасителя', 'Господь Вседержитель икона', 'Спас Нерукотворный', 'рукописная икона на заказ']
+          },
+          description:
+            'Образы Господа Вседержителя, Спаса Нерукотворного и Спасителя на престоле размером от 21 см × 17 см.'
+        },
+        {
+          slug: 'venchalnye',
+          name: 'Венчальные',
+          shortTitle: 'Венчальные',
+          sizeLabel: 'Размер от 10 см х 9,5 см (пара)',
+          priceLabel: 'от 11 000₽',
+          slotHint: 'Фото венчальной пары икон (слот для Tilda)',
+          tildaBlock: 'ST300N',
+          seo: {
+            title: 'Венчальные иконы пара на заказ от 11 000 ₽ | К первообразу',
+            description: 'Венчальные иконы (Спаситель и Божия Матерь) размером от 10 см х 9,5 см (пара). Натуральные материалы, сертификат качества, доставка по России.',
+            h1: 'Венчальные',
+            lsi: ['венчальные иконы пара', 'иконы на венчание', 'венчальная пара на заказ']
+          },
+          description:
+            'Венчальные пары икон Спасителя и Божией Матери (от 10 см × 9,5 см за пару) для таинства венчания и семейного благословения.'
+        },
+        {
+          slug: 'prazdniki',
+          name: 'Праздники',
+          shortTitle: 'Праздники',
+          sizeLabel: 'По договоренности',
+          priceLabel: 'По договоренности',
+          slotHint: 'Фото праздничной иконы двунадесятого праздника (слот для Tilda)',
+          tildaBlock: 'ST300N',
+          seo: {
+            title: 'Праздничные иконы двунадесятых праздников на заказ | К первообразу',
+            description: 'Рукописные праздничные иконы двунадесятых и великих праздников от мастерской «К первообразу». Индивидуальный подбор размера и извода.',
+            h1: 'Праздники',
+            lsi: ['праздничная икона', 'двунадесятые праздники икона', 'храмовый праздник икона']
+          },
+          description:
+            'Праздничные иконы двунадесятых и великих православных праздников по согласованию формата и сюжета.'
+        },
+        {
+          slug: 'mernye',
+          name: 'Мерные',
+          shortTitle: 'Мерные',
+          sizeLabel: 'По росту при крещении',
+          priceLabel: 'от 25 000₽',
+          slotHint: 'Фото мерной иконы святого покровителя (слот для Tilda)',
+          tildaBlock: 'ST300N',
+          seo: {
+            title: 'Мерные иконы на заказ от 25 000 ₽ | К первообразу',
+            description: 'Рукописные мерные иконы по росту младенца при рождении или крещении от мастерской «К первообразу» (г. Брянск). Натуральные материалы, сертификат качества.',
+            h1: 'Мерные',
+            lsi: ['мерная икона на заказ', 'мерная икона при крещении', 'икона по росту ребенка']
+          },
+          description:
+            'Мерные иконы — особый священный образ, создаваемый с учетом роста ребенка при рождении или крещении.'
+        }
+      ];
+
+      // Товары из каталога kpervoobrazy.ru (точные названия, размеры, материалы, цены) + позиции по категориям
+      const PRODUCTS = [
+        {
+          id: 'yaroslavskaya-21x17',
+          sku: 'KP-YAR-2117',
+          categorySlug: 'bogorodichnye',
+          categoryName: 'Богородицы',
+          title: 'Икона Божией Матери Ярославская',
+          size: '21×17',
+          materials: 'Сусальное золото, липовая доска, меловой левкас, натуральные пигменты, дубовые шпонки',
+          price: 30000,
+          priceText: '30 000 р.',
+          inStock: true,
+          stockLabel: 'В наличии / под заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Икона Божией Матери Ярославская (21×17)',
+          description: 'Рукописный образ Божией Матери «Ярославская» (тип Умиление). Выполнен на липовой доске с дубовыми шпонками, меловым левкасом, натуральными пигментами и сусальным золотом.'
+        },
+        {
+          id: 'semistrelnaya-40x30',
+          sku: 'KP-SEM-4030',
+          categorySlug: 'bogorodichnye',
+          categoryName: 'Богородицы',
+          title: 'Икона Божией Матери "Семистрельная"',
+          size: '40×30',
+          materials: 'Сусальное золото, липовая доска, натуральные пигменты',
+          price: 45000,
+          priceText: '45 000 р.',
+          inStock: true,
+          stockLabel: 'В наличии / под заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Икона Божией Матери "Семистрельная" (40×30)',
+          description: 'Рукописная икона Божией Матери «Семистрельная» размером 40×30 см на липовой доске с сусальным золотом и натуральными пигментами.'
+        },
+        {
+          id: 'igorevskaya-16x13',
+          sku: 'KP-IGO-1613',
+          categorySlug: 'bogorodichnye',
+          categoryName: 'Богородицы',
+          title: 'Икона Божией Матери "Игоревская"',
+          size: '16×13',
+          materials: 'Липовая доска, дубовые шпонки, меловой левкас',
+          price: 14000,
+          priceText: '14 000 р.',
+          inStock: true,
+          stockLabel: 'В наличии / под заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Икона Божией Матери "Игоревская" (16×13)',
+          description: 'Рукописная икона Божией Матери «Игоревская» размером 16×13 см на липовой доске с дубовыми шпонками и меловым левкасом.'
+        },
+        {
+          id: 'kazanskaya-21x17',
+          sku: 'KP-KAZ-2117',
+          categorySlug: 'bogorodichnye',
+          categoryName: 'Богородицы',
+          title: 'Икона Божией Матери "Казанская"',
+          size: '21×17',
+          materials: 'Липовая доска, дубовые шпонки, сусальное золото, натуральные пигменты',
+          price: 38000,
+          priceText: '38 000 р.',
+          inStock: true,
+          stockLabel: 'В наличии / под заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Икона Божией Матери "Казанская" (21×17)',
+          description: 'Рукописная икона Божией Матери «Казанская» с орнаментом, размером 21×17 см. Липовая доска, дубовые шпонки, сусальное золото, натуральные пигменты.'
+        },
+        {
+          id: 'mlekopitatelnica-40x30',
+          sku: 'KP-MLE-4030',
+          categorySlug: 'bogorodichnye',
+          categoryName: 'Богородицы',
+          title: 'Икона Божией Матери "Млекопитательница"',
+          size: '40×30',
+          materials: 'Белое и желтое сусальное золото, чеканка, гравировка, натуральные пигменты, липовая доска',
+          price: 65000,
+          priceText: '65 000 р.',
+          inStock: true,
+          stockLabel: 'В наличии / под заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Икона Божией Матери "Млекопитательница" (40×30)',
+          description: 'Рукописный образ Божией Матери «Млекопитательница» (40×30 см): белое и желтое сусальное золото, чеканка, гравировка, натуральные пигменты, липовая доска.'
+        },
+        {
+          id: 'vladimirskaya-16x13',
+          sku: 'KP-VLA-1613',
+          categorySlug: 'bogorodichnye',
+          categoryName: 'Богородицы',
+          title: 'Икона Божией Матери "Владимирская" оплечная',
+          size: '16×13',
+          materials: 'Липовая доска, дубовые шпонки, белое и жёлтое сусальное золото, натуральные пигменты',
+          price: 17000,
+          priceText: '17 000 р.',
+          inStock: true,
+          stockLabel: 'В наличии / под заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Икона Божией Матери "Владимирская" оплечная (16×13)',
+          description: 'Оплечный образ Божией Матери «Владимирская» с орнаментом (16×13 см): липовая доска, дубовые шпонки, белое и жёлтое сусальное золото, натуральные пигменты.'
+        },
+        {
+          id: 'hramovaya-30x40',
+          sku: 'KP-HRM-3040',
+          categorySlug: 'hramovye-ikony',
+          categoryName: 'Храмовые иконы',
+          title: 'Храмовая рукописная икона',
+          size: 'от 30 см х 40 см',
+          materials: 'Липовая доска, дубовые шпонки, меловой левкас, сусальное золото, натуральные пигменты',
+          price: 25000,
+          priceText: 'от 25 000₽',
+          inStock: true,
+          stockLabel: 'На заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Храмовая рукописная икона (от 30×40 см)',
+          description: 'Храмовая икона от 30 см × 40 см. Пишется с учениками мастерской по канону и старинным технологиям.'
+        },
+        {
+          id: 'imennaya-21x17',
+          sku: 'KP-IMN-2117',
+          categorySlug: 'imennye-ikony',
+          categoryName: 'Именные иконы',
+          title: 'Именная рукописная икона святого',
+          size: 'от 21 см х 17 см',
+          materials: 'Липовая доска, дубовые шпонки, меловой левкас, натуральные пигменты',
+          price: 14000,
+          priceText: 'от 14 000₽',
+          inStock: true,
+          stockLabel: 'На заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Именная рукописная икона (от 21×17 см)',
+          description: 'Именная икона святого покровителя размером от 21 см × 17 см. Прилагается сертификат качества и пожизненная гарантия.'
+        },
+        {
+          id: 'miniatyura-10x95',
+          sku: 'KP-MIN-1009',
+          categorySlug: 'miniatyury',
+          categoryName: 'Миниатюры',
+          title: 'Рукописная икона-миниатюра',
+          size: '10 см х 9,5 см - 20 см х 16 см',
+          materials: 'Липовая доска, меловой левкас, натуральные пигменты, сусальное золото',
+          price: 5000,
+          priceText: 'от 5 000₽',
+          inStock: true,
+          stockLabel: 'На заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Рукописная икона-миниатюра',
+          description: 'Икона-миниатюра формата от 10 см × 9,5 см до 20 см × 16 см, написанная вручную по старинной технологии.'
+        },
+        {
+          id: 'spasitel-21x17',
+          sku: 'KP-SPA-2117',
+          categorySlug: 'ikony-spasitelya',
+          categoryName: 'Иконы Спасителя',
+          title: 'Рукописная икона Спасителя',
+          size: 'от 21 см х 17 см',
+          materials: 'Липовая доска, дубовые шпонки, меловой левкас, натуральные пигменты',
+          price: 14000,
+          priceText: 'от 14 000₽',
+          inStock: true,
+          stockLabel: 'На заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Рукописная икона Спасителя (от 21×17 см)',
+          description: 'Канонический образ Спасителя размером от 21 см × 17 см. Индивидуальный подход к каждому клиенту.'
+        },
+        {
+          id: 'venchalnaya-para',
+          sku: 'KP-VEN-1009',
+          categorySlug: 'venchalnye',
+          categoryName: 'Венчальные',
+          title: 'Венчальная пара икон (Спаситель и Богородица)',
+          size: 'от 10 см х 9,5 см (пара)',
+          materials: 'Липовая доска, меловой левкас, натуральные пигменты, сусальное золото',
+          price: 11000,
+          priceText: 'от 11 000₽',
+          inStock: true,
+          stockLabel: 'На заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Венчальная пара икон',
+          description: 'Венчальная пара икон от 10 см × 9,5 см (пара) с сертификатом качества и пожизненной гарантией мастерской.'
+        },
+        {
+          id: 'mernaya-ikona',
+          sku: 'KP-MER-2500',
+          categorySlug: 'mernye',
+          categoryName: 'Мерные',
+          title: 'Мерная рукописная икона',
+          size: 'По росту при крещении',
+          materials: 'Липовая доска, дубовые шпонки, меловой левкас, натуральные пигменты, сусальное золото',
+          price: 25000,
+          priceText: 'от 25 000₽',
+          inStock: true,
+          stockLabel: 'На заказ',
+          slotTitle: 'СЛОТ ДЛЯ ФОТО: Мерная рукописная икона',
+          description: 'Мерная икона от 25 000₽, выполняемая с молитвой, вдумчиво и трепетно, с сертификатом качества.'
+        }
+      ];
+
+      // 6 преимуществ в точности как на kpervoobrazy.ru
+      const ADVANTAGES = [
+        {
+          title: 'Большой опыт в написании икон',
+          desc: 'Ульяна Чуприк пишет иконы более 20 лет; обучение проходила в иконописной школе при МДА (Сергиев Посад).'
+        },
+        {
+          title: 'Даем пожизненную гарантию на иконы',
+          desc: 'Пожизненная гарантия мастерской на сохранность и качество исполнения.'
+        },
+        {
+          title: 'Работаем с натуральными материалами по старинной технологии',
+          desc: 'Липовая доска, дубовые шпонки, меловой левкас, натуральные пигменты и сусальное золото.'
+        },
+        {
+          title: 'Индивидуальный подход к каждому клиенту',
+          desc: 'Подбираем образ, размер, композицию и детали под задачу заказчика или храма.'
+        },
+        {
+          title: 'Каждый образ пишется с максимальной отдачей',
+          desc: 'К работе подходим с молитвой: вдумчиво и трепетно.'
+        },
+        {
+          title: 'К каждому образу прилагается сертификат качества',
+          desc: 'Официальное подтверждение ручной работы и используемых материалов мастерской.'
+        }
+      ];
+
+      // =========================================================================
+      // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ (ВСЕ КНОПКИ И ФИЛЬТРЫ УПРАВЛЯЮТСЯ ОТСЮДА)
+      // =========================================================================
+      const state = {
+        path: '/',
+        selectedCategory: 'all',
+        searchQuery: '',
+        onlyGold: false,
+        cart: [
+          {
+            id: 'yaroslavskaya-21x17',
+            title: 'Икона Божией Матери Ярославская',
+            size: '21×17',
+            price: 30000,
+            qty: 1,
+            note: 'Сертификат качества в комплекте'
+          }
+        ],
+        wishlist: ['yaroslavskaya-21x17', 'semistrelnaya-40x30'],
+        seoOpen: false,
+        mobileMenuOpen: false,
+        orderSubject: 'Заявка с сайта kpervoobrazy.ru'
+      };
+
+      // =========================================================================
+      // 3. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+      // =========================================================================
+      function formatRub(num) {
+        return Number(num || 0).toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function showToast(text) {
+        const banner = document.getElementById('toast-banner');
+        if (!banner) return;
+        banner.textContent = text;
+        banner.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 3200);
+      }
+
+      function renderPhotoSlot(label, heightClass, badgeText) {
+        return `
+          <div class="tilda-photo-slot rounded-xl ${heightClass || 'h-56'} w-full p-4">
+            <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-ivory/90 border border-beige text-wine font-semibold mb-2">
+              ${escapeHtml(badgeText || 'СЛОТ ДЛЯ ФОТО В TILDA')}
+            </span>
+            <div class="font-serif text-lg sm:text-xl text-coffeeDark leading-snug max-w-xs">
+              ${escapeHtml(label)}
+            </div>
+            <div class="text-[11px] text-coffeeMuted mt-1">
+              Загрузите фото при редактировании в Tilda
+            </div>
+          </div>
+        `;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getProductById(id) {
+        return PRODUCTS.find((p) => p.id === id) || null;
+      }
+
+      function getCategoryBySlug(slug) {
+        return CATEGORIES.find((c) => c.slug === slug) || null;
+      }
+
+      // =========================================================================
+      // 4. КОРЗИНА И ИЗБРАННОЕ
+      // =========================================================================
+      function addToCart(productId, customNote) {
+        const prod = getProductById(productId);
+        if (!prod) return;
+        const existing = state.cart.find((item) => item.id === prod.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            id: prod.id,
+            title: prod.title,
+            size: prod.size,
+            price: prod.price,
+            qty: 1,
+            note: customNote || prod.materials
+          });
+        }
+        updateHeaderBadges();
+        renderCartDrawer();
+        showToast('Добавлено в корзину: ' + prod.title);
+      }
+
+      function changeCartQty(index, delta) {
+        const item = state.cart[index];
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          state.cart.splice(index, 1);
+        }
+        updateHeaderBadges();
+        renderCartDrawer();
+      }
+
+      function removeCartItem(index) {
+        if (index < 0 || index >= state.cart.length) return;
+        state.cart.splice(index, 1);
+        updateHeaderBadges();
+        renderCartDrawer();
+      }
+
+      function toggleWishlist(productId) {
+        const idx = state.wishlist.indexOf(productId);
+        if (idx >= 0) {
+          state.wishlist.splice(idx, 1);
+          showToast('Убрано из отложенных');
+        } else {
+          state.wishlist.push(productId);
+          showToast('Добавлено в отложенные');
+        }
+        updateHeaderBadges();
+        renderApp();
+      }
+
+      function updateHeaderBadges() {
+        const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+        const totalSum = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        const cartBadge = document.getElementById('header-cart-badge');
+        const cartSum = document.getElementById('header-cart-sum');
+        if (cartBadge) cartBadge.textContent = String(totalQty);
+        if (cartSum) cartSum.textContent = formatRub(totalSum);
+
+        const wishBadge = document.getElementById('header-wishlist-badge');
+        if (wishBadge) {
+          wishBadge.textContent = String(state.wishlist.length);
+          wishBadge.classList.toggle('hidden', state.wishlist.length === 0);
+        }
+      }
+
+      function openCart() {
+        renderCartDrawer();
+        const overlay = document.getElementById('cart-overlay');
+        const drawer = document.getElementById('cart-drawer');
+        if (overlay) overlay.classList.remove('hidden');
+        if (drawer) drawer.classList.remove('translate-x-full');
+      }
+
+      function closeCart() {
+        const overlay = document.getElementById('cart-overlay');
+        const drawer = document.getElementById('cart-drawer');
+        if (overlay) overlay.classList.add('hidden');
+        if (drawer) drawer.classList.add('translate-x-full');
+      }
+
+      function renderCartDrawer() {
+        const container = document.getElementById('cart-drawer-content');
+        if (!container) return;
+
+        if (state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12 space-y-4">
+              <p class="font-serif text-2xl text-coffeeDark">Корзина пока пуста</p>
+              <p class="text-xs text-coffeeMuted">Выберите икону в каталоге или отправьте заявку на индивидуальное написание.</p>
+              <button type="button" data-action="nav" data-path="/catalog/" class="btn-wine px-6 py-2.5 text-xs">
+                Перейти в магазин
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        container.innerHTML = `
+          <div class="space-y-3">
+            ${state.cart.map((item, idx) => `
+              <div class="bg-ivoryLight border border-beige rounded-xl p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-serif text-lg font-semibold text-coffeeDark leading-snug">${escapeHtml(item.title)}</div>
+                    <div class="text-[11px] text-coffeeMuted">Размер: ${escapeHtml(item.size)}</div>
+                  </div>
+                  <button type="button" data-action="cart-remove" data-index="${idx}" class="text-xs text-coffeeMuted hover:text-wine cursor-pointer" title="Удалить">✕</button>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-beige/60">
+                  <div class="inline-flex items-center border border-beige rounded-full bg-ivory">
+                    <button type="button" data-action="cart-dec" data-index="${idx}" class="px-3 py-1 text-xs font-bold hover:bg-beigeSoft rounded-l-full cursor-pointer">−</button>
+                    <span class="px-3 py-1 text-xs font-semibold">${item.qty}</span>
+                    <button type="button" data-action="cart-inc" data-index="${idx}" class="px-3 py-1 text-xs font-bold hover:bg-beigeSoft rounded-r-full cursor-pointer">+</button>
+                  </div>
+                  <div class="text-sm font-semibold text-coffeeDark">${formatRub(item.price * item.qty)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-beigeSoft/80 border border-beige rounded-xl p-4 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-coffeeMuted">Сертификат качества и гарантия:</span>
+              <span class="font-medium text-coffeeDark">В комплекте</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold text-coffeeDark pt-2 border-t border-beige">
+              <span>Итого:</span>
+              <span>${formatRub(total)}</span>
+            </div>
+          </div>
+
+          <form id="cart-checkout-form" class="bg-ivoryLight border border-beige rounded-xl p-4 space-y-3">
+            <h3 class="font-serif text-xl text-coffeeDark">Оформление заказа</h3>
+            <input type="text" name="customer_name" required placeholder="Ваше имя *" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-beige text-xs focus:border-wine focus:outline-none" />
+            <input type="tel" name="customer_phone" required placeholder="Телефон +7 *" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-beige text-xs focus:border-wine focus:outline-none" />
+            <input type="email" name="customer_email" placeholder="Email" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-beige text-xs focus:border-wine focus:outline-none" />
+            <input type="text" name="customer_city" placeholder="Город и адрес доставки (по России)" class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-beige text-xs focus:border-wine focus:outline-none" />
+            <button type="submit" class="btn-wine w-full py-3 text-xs">Отправить заказ</button>
+          </form>
+        `;
+
+        const checkoutForm = document.getElementById('cart-checkout-form');
+        if (checkoutForm) {
+          checkoutForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            state.cart = [];
+            updateHeaderBadges();
+            container.innerHTML = `
+              <div class="text-center py-10 space-y-3 bg-ivoryLight border border-beige rounded-2xl p-6">
+                <div class="w-12 h-12 rounded-full bg-wine/15 text-wine mx-auto flex items-center justify-center text-xl font-bold">✓</div>
+                <h3 class="font-serif text-2xl text-coffeeDark">Заказ принят</h3>
+                <p class="text-xs text-coffeeMuted leading-relaxed">
+                  Мы свяжемся с вами по телефону ${escapeHtml(WORKSHOP_INFO.phoneDisplay)} или почте ${escapeHtml(WORKSHOP_INFO.email)}.
+                </p>
+                <button type="button" data-action="close-cart" class="btn-outline-coffee px-6 py-2 text-xs">Закрыть</button>
+              </div>
+            `;
+            showToast('Заказ отправлен в мастерскую «К первообразу»');
+          });
+        }
+      }
+
+      // =========================================================================
+      // 5. МОДАЛЬНЫЕ ОКНА
+      // =========================================================================
+      function openOrderModal(subjectText) {
+        const modal = document.getElementById('order-modal');
+        const form = document.getElementById('order-modal-form');
+        const success = document.getElementById('order-modal-success');
+        const comment = document.getElementById('order-modal-comment');
+        if (form) form.classList.remove('hidden');
+        if (success) success.classList.add('hidden');
+        if (comment && subjectText) {
+          comment.value = comment.value || subjectText;
+        }
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeOrderModal() {
+        const modal = document.getElementById('order-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function openTildaModal() {
+        const modal = document.getElementById('tilda-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeTildaModal() {
+        const modal = document.getElementById('tilda-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function openPrivacyModal() {
+        const modal = document.getElementById('privacy-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closePrivacyModal() {
+        const modal = document.getElementById('privacy-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      // =========================================================================
+      // 6. ЭКСПОРТ ДЛЯ TILDA (CSV, SEO+LSI, КОПИРОВАНИЕ ИНСТРУКЦИИ)
+      // =========================================================================
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob(['\uFEFF' + content], { type: mimeType || 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportProductsCsv() {
+        const headers = ['SKU', 'Category', 'Title', 'Size', 'Materials', 'Price', 'Stock', 'Photo_Slot'];
+        const rows = PRODUCTS.map((p) => [
+          p.sku,
+          p.categoryName,
+          p.title,
+          p.size,
+          p.materials,
+          p.price,
+          p.stockLabel,
+          p.slotTitle
+        ]);
+        const csv = [headers, ...rows]
+          .map((row) => row.map((cell) => '"' + String(cell).replace(/"/g, '""') + '"').join(';'))
+          .join('\n');
+        downloadFile('kpervoobrazy-tilda-catalog.csv', csv, 'text/csv;charset=utf-8');
+        showToast('Скачан файл kpervoobrazy-tilda-catalog.csv');
+      }
+
+      function exportSeoTxt() {
+        const lines = [
+          'МАСТЕРСКАЯ: «К ПЕРВООБРАЗУ» (kpervoobrazy.ru)',
+          'РУКОВОДИТЕЛЬ: ' + WORKSHOP_INFO.owner,
+          'КОНТАКТЫ: ' + WORKSHOP_INFO.address + ', ' + WORKSHOP_INFO.phoneDisplay + ', ' + WORKSHOP_INFO.email,
+          '',
+          '=== КАТЕГОРИИ И SEO / LSI ===',
+          ...CATEGORIES.map((c) => [
+            'Раздел: ' + c.name + ' (/' + c.slug + '/)',
+            '  Title: ' + c.seo.title,
+            '  Description: ' + c.seo.description,
+            '  H1: ' + c.seo.h1,
+            '  LSI: ' + c.seo.lsi.join(', ')
+          ].join('\n'))
+        ].join('\n\n');
+        downloadFile('kpervoobrazy-seo-lsi.txt', lines, 'text/plain;charset=utf-8');
+        showToast('Скачан файл kpervoobrazy-seo-lsi.txt');
+      }
+
+      function copyTildaGuide() {
+        const guideEl = document.getElementById('tilda-guide-modal-text');
+        const text = guideEl ? guideEl.innerText.trim() : '';
+        if (!text) return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Инструкция по переносу в Tilda скопирована');
+        } catch (err) {
+          showToast('Не удалось скопировать автоматически');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // =========================================================================
+      // 7. РЕНДЕР СТРАНИЦ (ВСЕ РАЗДЕЛЫ ИЗ ЗАПРОСА И kpervoobrazy.ru)
+      // =========================================================================
+      function navigateTo(newPath, categorySlug) {
+        state.path = newPath || '/';
+        if (typeof categorySlug === 'string') {
+          state.selectedCategory = categorySlug;
+        }
+        state.mobileMenuOpen = false;
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderBreadcrumbs() {
+        const strip = document.getElementById('breadcrumbs-strip');
+        const list = document.getElementById('breadcrumbs-list');
+        if (!strip || !list) return;
+
+        if (state.path === '/') {
+          strip.classList.add('hidden');
+          return;
+        }
+
+        strip.classList.remove('hidden');
+        const crumbs = [{ label: 'Главная', path: '/' }];
+
+        if (state.path === '/catalog/') {
+          crumbs.push({ label: 'Магазин', path: '/catalog/' });
+        } else if (state.path.startsWith('/category/')) {
+          crumbs.push({ label: 'Магазин', path: '/catalog/' });
+          const slug = state.path.replace('/category/', '').replace(/\/$/, '');
+          const cat = getCategoryBySlug(slug);
+          crumbs.push({ label: cat ? cat.name : 'Категория', path: state.path });
+        } else if (state.path.startsWith('/product/')) {
+          crumbs.push({ label: 'Магазин', path: '/catalog/' });
+          const id = state.path.replace('/product/', '').replace(/\/$/, '');
+          const prod = getProductById(id);
+          crumbs.push({ label: prod ? prod.title : 'Икона', path: state.path });
+        } else if (state.path === '/o-masterskoj/') {
+          crumbs.push({ label: 'О нашей мастерской', path: '/o-masterskoj/' });
+        } else if (state.path === '/kontakty/') {
+          crumbs.push({ label: 'Контакты', path: '/kontakty/' });
+        } else if (state.path === '/dostavka-i-oplata/') {
+          crumbs.push({ label: 'Доставка', path: '/dostavka-i-oplata/' });
+        } else if (state.path === '/izbrannoe/') {
+          crumbs.push({ label: 'Отложенные иконы', path: '/izbrannoe/' });
+        }
+
+        list.innerHTML = crumbs.map((c, idx) => {
+          const isLast = idx === crumbs.length - 1;
+          if (isLast) {
+            return `<span class="text-coffeeDark font-medium">${escapeHtml(c.label)}</span>`;
+          }
+          return `<button type="button" data-action="nav" data-path="${c.path}" class="hover:text-wine cursor-pointer">${escapeHtml(c.label)}</button><span>/</span>`;
+        }).join('');
+      }
+
+      function renderProductCard(prod) {
+        const isWished = state.wishlist.includes(prod.id);
+        return `
+          <article class="bg-ivoryLight border border-beige rounded-2xl p-5 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-beigeSoft text-coffeeDark font-semibold">
+                  ${escapeHtml(prod.categoryName)}
+                </span>
+                <button type="button" data-action="toggle-wishlist" data-id="${prod.id}" class="text-xs px-2.5 py-1 rounded-full border ${isWished ? 'border-wine bg-wine/10 text-wine font-semibold' : 'border-beige text-coffeeMuted hover:text-wine'} cursor-pointer">
+                  ${isWished ? '♥ В отложенных' : '♡ Отложить'}
+                </button>
+              </div>
+
+              <div data-action="nav" data-path="/product/${prod.id}/" class="cursor-pointer mb-4">
+                ${renderPhotoSlot(prod.slotTitle, 'h-52', 'ФОТО ИКОНЫ')}
+              </div>
+
+              <button type="button" data-action="nav" data-path="/product/${prod.id}/" class="text-left font-serif text-2xl text-coffeeDark hover:text-wine transition leading-snug block mb-2 cursor-pointer">
+                ${escapeHtml(prod.title)}
+              </button>
+
+              <div class="text-xs font-semibold text-wine mb-1.5">
+                Размер: ${escapeHtml(prod.size)}
+              </div>
+
+              <p class="text-xs text-coffeeMuted leading-relaxed mb-4">
+                ${escapeHtml(prod.materials)}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-beige/70 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <span class="text-[11px] text-coffeeMuted">${escapeHtml(prod.stockLabel)}</span>
+                <span class="font-serif text-2xl font-semibold text-coffeeDark">${escapeHtml(prod.priceText)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-action="nav" data-path="/product/${prod.id}/" class="btn-outline-coffee py-2.5 px-3 text-[11px]">
+                  Подробнее
+                </button>
+                <button type="button" data-action="add-to-cart" data-id="${prod.id}" class="btn-wine py-2.5 px-3 text-[11px]">
+                  В корзину
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderHomePage() {
+        const featuredProducts = PRODUCTS.slice(0, 6);
+
+        return `
+          <!-- ПЕРВЫЙ ЭКРАН (HERO) КАК НА МАКЕТЕ И kpervoobrazy.ru -->
+          <section class="relative bg-beigeSoft/60 border-b border-beige overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                  <div class="inline-block bg-wine/10 text-wine text-[11px] font-semibold uppercase tracking-[0.18em] px-3.5 py-1 rounded-full">
+                    Иконописная мастерская «К первообразу»
+                  </div>
+
+                  <h1 class="font-serif text-4xl sm:text-5xl xl:text-6xl text-coffeeDark leading-[1.08] font-normal">
+                    Иконостасы для храмов и рукописные иконы на заказ
+                  </h1>
+
+                  <p class="text-sm text-coffeeMuted leading-relaxed max-w-2xl">
+                    ${escapeHtml(WORKSHOP_INFO.owner)}. ${escapeHtml(WORKSHOP_INFO.devNote)}
+                  </p>
+
+                  <div class="bg-ivoryLight/90 border border-beige rounded-xl p-4 text-xs text-coffeeDark space-y-1 max-w-xl">
+                    <div><strong>Контактный телефон:</strong> <a href="tel:${WORKSHOP_INFO.phoneRaw}" class="text-wine font-semibold hover:underline">${escapeHtml(WORKSHOP_INFO.phoneDisplay)}</a></div>
+                    <div><strong>Email:</strong> <a href="mailto:${WORKSHOP_INFO.email}" class="text-wine font-medium hover:underline">${escapeHtml(WORKSHOP_INFO.email)}</a></div>
+                    <div><strong>Адрес мастерской:</strong> ${escapeHtml(WORKSHOP_INFO.address)}</div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button type="button" data-action="open-order-modal" data-order-subject="Заказ иконы или иконостаса с главной страницы" class="btn-wine px-7 py-3.5 text-xs">
+                      ЗАКАЗАТЬ
+                    </button>
+                    <button type="button" data-action="nav" data-path="/o-masterskoj/" class="btn-outline-coffee px-6 py-3.5 text-xs">
+                      О нашей мастерской →
+                    </button>
+                    <button type="button" data-action="nav" data-path="/catalog/" class="btn-outline-coffee px-6 py-3.5 text-xs">
+                      Магазин
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                  ${renderPhotoSlot('Главное фото мастерской или образа на обложку', 'h-80 sm:h-96', 'СЛОТ ОБЛОЖКИ TILDA')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- КАТЕГОРИИ ИКОН (9 КАТЕГОРИЙ С kpervoobrazy.ru) -->
+          <section id="categories-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="text-center max-w-2xl mx-auto">
+              <h2 class="font-serif text-3xl sm:text-4xl text-coffeeDark uppercase tracking-wide">Категории икон</h2>
+              <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+              <p class="text-xs text-coffeeMuted">Выберите раздел икон — в каждую карточку в Tilda останется загрузить фотографию образа.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+              ${CATEGORIES.map((cat) => `
+                <div class="bg-ivoryLight border border-beige rounded-2xl p-5 flex flex-col justify-between hover:shadow-md transition">
+                  <div>
+                    <div class="mb-4">
+                      ${renderPhotoSlot(cat.slotHint, 'h-44', 'СЛОТ КАТЕГОРИИ')}
+                    </div>
+                    <h3 class="font-serif text-2xl text-coffeeDark">${escapeHtml(cat.name)}</h3>
+                    <div class="text-xs text-coffeeMuted mt-1">${escapeHtml(cat.sizeLabel)}</div>
+                    <div class="text-sm font-semibold text-wine mt-1.5">${escapeHtml(cat.priceLabel)}</div>
+                    <p class="text-xs text-coffeeMuted mt-2 leading-relaxed">${escapeHtml(cat.description)}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2 pt-4 mt-4 border-t border-beige/70">
+                    <button type="button" data-action="open-category" data-slug="${cat.slug}" class="btn-outline-coffee px-4 py-2 text-[11px] flex-1">
+                      Каталог
+                    </button>
+                    <button type="button" data-action="open-order-modal" data-order-subject="Заказ в разделе: ${escapeHtml(cat.name)} (${escapeHtml(cat.sizeLabel)})" class="btn-wine px-4 py-2 text-[11px] flex-1">
+                      Заказать
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- ОБРАЗЦЫ ИКОН ИЗ КАТАЛОГА kpervoobrazy.ru -->
+          <section class="bg-beigeSoft/55 border-y border-beige py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                  <h2 class="font-serif text-3xl sm:text-4xl text-coffeeDark">Рукописные образы из каталога</h2>
+                  <p class="text-xs text-coffeeMuted mt-1">Точные названия, размеры, материалы и цены с kpervoobrazy.ru. Нажмите «В корзину» или «Подробнее».</p>
+                </div>
+                <button type="button" data-action="nav" data-path="/catalog/" class="btn-outline-coffee px-5 py-2.5 text-xs self-start sm:self-auto">
+                  Весь каталог →
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${featuredProducts.map(renderProductCard).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- НАШИ ПРЕИМУЩЕСТВА (6 ПУНКТОВ С kpervoobrazy.ru) -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="text-center max-w-2xl mx-auto">
+              <h2 class="font-serif text-3xl sm:text-4xl text-coffeeDark uppercase tracking-wide">Наши преимущества</h2>
+              <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+              ${ADVANTAGES.map((adv, index) => `
+                <div class="bg-ivoryLight border border-beige rounded-2xl p-6 space-y-2">
+                  <div class="text-xs font-semibold text-wine">0${index + 1}</div>
+                  <h3 class="font-serif text-2xl text-coffeeDark leading-snug">${escapeHtml(adv.title)}</h3>
+                  <p class="text-xs text-coffeeMuted leading-relaxed">${escapeHtml(adv.desc)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- НАШИ РАБОТЫ И ВИДЕОПРЕЗЕНТАЦИЯ (БЕЗ ОШИБОК, С ЧИСТЫМИ СЛОТАМИ) -->
+          <section class="bg-beigeSoft/55 border-y border-beige py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-8">
+                <h2 class="font-serif text-3xl sm:text-4xl text-coffeeDark">Наши работы</h2>
+                <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+                <p class="text-xs text-coffeeMuted">Ячейки для фотографий работ и видеопрезентации мастерской для последующей загрузки в Tilda.</p>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  ${renderPhotoSlot('Работа мастерской №1 (слот для фото)', 'h-56', 'НАШИ РАБОТЫ')}
+                  ${renderPhotoSlot('Работа мастерской №2 (слот для фото)', 'h-56', 'НАШИ РАБОТЫ')}
+                </div>
+                <div class="lg:col-span-5">
+                  ${renderPhotoSlot('Видеопрезентация мастерской (слот для видео или обложки в Tilda)', 'h-56 sm:h-full min-h-[224px]', 'ВИДЕОПРЕЗЕНТАЦИЯ')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- НЕМНОГО ОБО МНЕ (ТОЧНЫЙ ТЕКСТ УЛЬЯНЫ ЧУПРИК С kpervoobrazy.ru) -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="bg-ivoryLight border border-beige rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-4">
+                ${renderPhotoSlot('Портрет Ульяны Чуприк или фото мастерской (слот для Tilda)', 'h-72', 'НЕМНОГО ОБО МНЕ')}
+              </div>
+              <div class="lg:col-span-8 space-y-4">
+                <div class="text-[11px] uppercase tracking-[0.2em] text-wine font-semibold">Немного обо мне</div>
+                <h2 class="font-serif text-3xl sm:text-4xl text-coffeeDark">Ульяна Чуприк — иконописец</h2>
+                <p class="text-sm text-coffeeDark/90 leading-relaxed">
+                  ${escapeHtml(WORKSHOP_INFO.aboutText)}
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button type="button" data-action="nav" data-path="/o-masterskoj/" class="btn-outline-coffee px-5 py-2.5 text-xs">
+                    Подробнее о мастерской
+                  </button>
+                  <button type="button" data-action="open-order-modal" data-order-subject="Вопрос Ульяне Чуприк" class="btn-wine px-6 py-2.5 text-xs">
+                    ЗАКАЗАТЬ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ФОРМА «ЗАПОЛНИТЕ ФОРМУ — И МЫ ОБЯЗАТЕЛЬНО СВЯЖЕМСЯ С ВАМИ» -->
+          <section class="bg-coffeeDark text-ivory py-14">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center mb-8">
+                <h2 class="font-serif text-3xl sm:text-4xl text-ivory">Заполните форму</h2>
+                <p class="text-xs sm:text-sm text-ivory/80 mt-1">И мы обязательно свяжемся с вами</p>
+              </div>
+
+              <form id="home-contact-form" class="bg-ivory text-coffeeDark rounded-2xl p-6 sm:p-8 shadow-xl space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium mb-1">Email</label>
+                    <input type="email" name="email" placeholder="Email" class="w-full px-4 py-3 rounded-xl bg-ivoryLight border border-beige focus:border-wine focus:outline-none text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium mb-1">Name *</label>
+                    <input type="text" name="name" required placeholder="Name" class="w-full px-4 py-3 rounded-xl bg-ivoryLight border border-beige focus:border-wine focus:outline-none text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium mb-1">Phone +7 *</label>
+                    <input type="tel" name="phone" required placeholder="+7" class="w-full px-4 py-3 rounded-xl bg-ivoryLight border border-beige focus:border-wine focus:outline-none text-xs" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium mb-1">Comments</label>
+                  <textarea name="comments" rows="3" placeholder="Comments" class="w-full px-4 py-3 rounded-xl bg-ivoryLight border border-beige focus:border-wine focus:outline-none text-xs"></textarea>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <div class="text-xs text-coffeeMuted">
+                    Тел.: <a href="tel:${WORKSHOP_INFO.phoneRaw}" class="text-wine font-medium hover:underline">${escapeHtml(WORKSHOP_INFO.phoneDisplay)}</a> • Email: <a href="mailto:${WORKSHOP_INFO.email}" class="text-wine hover:underline">${escapeHtml(WORKSHOP_INFO.email)}</a>
+                  </div>
+                  <button type="submit" class="btn-wine px-8 py-3 text-xs">Send</button>
+                </div>
+                <div id="home-contact-status" class="hidden text-xs font-medium text-wine bg-beigeSoft border border-beige rounded-xl px-4 py-2.5"></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- КОНТАКТЫ НА ГЛАВНОЙ -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-ivoryLight border border-beige rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div class="space-y-1.5">
+                <div class="text-[11px] uppercase tracking-[0.2em] text-wine font-semibold">Контакты</div>
+                <h2 class="font-serif text-3xl text-coffeeDark">Приезжайте к нам в мастерскую:</h2>
+                <p class="text-sm font-medium text-coffeeDark">${escapeHtml(WORKSHOP_INFO.address)}</p>
+                <p class="text-xs text-coffeeMuted">
+                  Телефон: <a href="tel:${WORKSHOP_INFO.phoneRaw}" class="text-wine font-medium hover:underline">${escapeHtml(WORKSHOP_INFO.phoneDisplay)}</a> •
+                  Email: <a href="mailto:${WORKSHOP_INFO.email}" class="text-wine hover:underline">${escapeHtml(WORKSHOP_INFO.email)}</a>
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" data-action="nav" data-path="/kontakty/" class="btn-outline-coffee px-5 py-2.5 text-xs">
+                  Все контакты
+                </button>
+                <button type="button" data-action="open-tilda-modal" class="btn-wine px-5 py-2.5 text-xs">
+                  Перенос в Tilda
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCatalogPage(forcedCategorySlug) {
+        const activeCat = forcedCategorySlug || state.selectedCategory || 'all';
+        const q = (state.searchQuery || '').trim().toLowerCase();
+
+        const filtered = PRODUCTS.filter((p) => {
+          const matchesCat = activeCat === 'all' || p.categorySlug === activeCat;
+          const matchesGold = !state.onlyGold || /золот/i.test(p.materials);
+          const matchesSearch =
+            !q ||
+            p.title.toLowerCase().includes(q) ||
+            p.materials.toLowerCase().includes(q) ||
+            p.size.toLowerCase().includes(q) ||
+            p.categoryName.toLowerCase().includes(q);
+          return matchesCat && matchesGold && matchesSearch;
+        });
+
+        const currentCatObj = activeCat !== 'all' ? getCategoryBySlug(activeCat) : null;
+
+        return `
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <h1 class="font-serif text-4xl sm:text-5xl text-coffeeDark">
+                  ${currentCatObj ? escapeHtml(currentCatObj.name) : 'Магазин икон'}
+                </h1>
+                <p class="text-xs sm:text-sm text-coffeeMuted mt-1.5 max-w-2xl">
+                  ${currentCatObj ? escapeHtml(currentCatObj.description) : 'Рукописные иконы по канону и старинным технологиям. В каждую карточку в Tilda останется вставить фотографию иконы.'}
+                </p>
+              </div>
+              <button type="button" data-action="open-order-modal" data-order-subject="Индивидуальный заказ иконы из каталога" class="btn-wine px-6 py-3 text-xs self-start md:self-auto">
+                ЗАКАЗАТЬ НА ЗАКАЗ
+              </button>
+            </div>
+
+            <!-- Панель фильтров и поиска -->
+            <div class="bg-ivoryLight border border-beige rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input id="catalog-search-input" type="search" value="${escapeHtml(state.searchQuery)}" placeholder="Поиск по названию, размеру (21×17, 40×30, 16×13) или материалу..." class="flex-1 px-4 py-2.5 rounded-xl bg-ivory border border-beige focus:border-wine focus:outline-none text-xs" />
+                <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ivory border border-beige text-xs cursor-pointer select-none">
+                  <input id="catalog-gold-checkbox" type="checkbox" ${state.onlyGold ? 'checked' : ''} class="accent-wine" />
+                  <span>Только с сусальным золотом</span>
+                </label>
+                <button type="button" data-action="reset-catalog-filters" class="btn-outline-coffee px-4 py-2.5 text-xs">
+                  Сбросить
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-action="filter-category" data-slug="all" class="px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${activeCat === 'all' ? 'bg-wine text-ivory' : 'bg-ivory border border-beige text-coffeeDark hover:bg-beigeSoft'}">
+                  Все разделы (${PRODUCTS.length})
+                </button>
+                ${CATEGORIES.map((cat) => {
+                  const isActive = activeCat === cat.slug;
+                  return `
+                    <button type="button" data-action="filter-category" data-slug="${cat.slug}" class="px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${isActive ? 'bg-wine text-ivory' : 'bg-ivory border border-beige text-coffeeDark hover:bg-beigeSoft'}">
+                      ${escapeHtml(cat.name)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Сетка товаров -->
+            ${filtered.length === 0 ? `
+              <div class="bg-ivoryLight border border-beige rounded-2xl p-10 text-center space-y-3">
+                <p class="font-serif text-2xl text-coffeeDark">По выбранному фильтру позиций не найдено</p>
+                <p class="text-xs text-coffeeMuted">Сбросьте фильтры или отправьте заявку на индивидуальное написание иконы нужного образа и размера.</p>
+                <div class="flex justify-center gap-3 pt-2">
+                  <button type="button" data-action="reset-catalog-filters" class="btn-outline-coffee px-5 py-2.5 text-xs">Сбросить фильтры</button>
+                  <button type="button" data-action="open-order-modal" data-order-subject="Заявка на индивидуальный образ" class="btn-wine px-5 py-2.5 text-xs">Заказать образ</button>
+                </div>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${filtered.map(renderProductCard).join('')}
+              </div>
+            `}
+
+            ${currentCatObj ? `
+              <div class="mt-10 bg-beigeSoft/70 border border-beige rounded-2xl p-6 space-y-3">
+                <div class="text-[11px] uppercase tracking-wider text-wine font-semibold">SEO и LSI-фразы раздела «${escapeHtml(currentCatObj.name)}»</div>
+                <div class="text-xs text-coffeeDark"><strong>Title:</strong> ${escapeHtml(currentCatObj.seo.title)}</div>
+                <div class="text-xs text-coffeeDark"><strong>Description:</strong> ${escapeHtml(currentCatObj.seo.description)}</div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${currentCatObj.seo.lsi.map((phrase) => `
+                    <span class="text-[11px] px-2.5 py-1 rounded-full bg-ivory border border-beige text-coffeeMuted">${escapeHtml(phrase)}</span>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </section>
+        `;
+      }
+
+      function renderProductPage(productId) {
+        const prod = getProductById(productId) || PRODUCTS[0];
+        const isWished = state.wishlist.includes(prod.id);
+        const related = PRODUCTS.filter((p) => p.id !== prod.id).slice(0, 3);
+
+        return `
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-6 space-y-4">
+                ${renderPhotoSlot(prod.slotTitle, 'h-80 sm:h-[420px]', 'ОСНОВНОЕ ФОТО В TILDA')}
+                <div class="grid grid-cols-3 gap-3">
+                  ${renderPhotoSlot('Ракурс 2 (липовая доска / шпонки)', 'h-28', 'СЛОТ 2')}
+                  ${renderPhotoSlot('Ракурс 3 (сусальное золото / лик)', 'h-28', 'СЛОТ 3')}
+                  ${renderPhotoSlot('Ракурс 4 (оборот / сертификат)', 'h-28', 'СЛОТ 4')}
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 space-y-5">
+                <div class="inline-block bg-beigeSoft text-coffeeDark text-xs font-semibold px-3 py-1 rounded-full">
+                  ${escapeHtml(prod.categoryName)} • Артикул: ${escapeHtml(prod.sku)}
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl text-coffeeDark leading-tight">
+                  ${escapeHtml(prod.title)}
+                </h1>
+
+                <div class="font-serif text-3xl font-semibold text-wine">
+                  ${escapeHtml(prod.priceText)}
+                </div>
+
+                <div class="bg-ivoryLight border border-beige rounded-2xl p-5 space-y-2.5 text-xs">
+                  <div><strong>Размер:</strong> <span class="text-coffeeDark font-medium">${escapeHtml(prod.size)}</span></div>
+                  <div><strong>Материалы:</strong> <span class="text-coffeeMuted leading-relaxed">${escapeHtml(prod.materials)}</span></div>
+                  <div><strong>Наличие:</strong> <span class="text-coffeeDark">${escapeHtml(prod.stockLabel)}</span></div>
+                </div>
+
+                <p class="text-sm text-coffeeMuted leading-relaxed">
+                  ${escapeHtml(prod.description)}
+                </p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button type="button" data-action="add-to-cart" data-id="${prod.id}" class="btn-wine px-7 py-3.5 text-xs flex-1 sm:flex-initial">
+                    Добавить в корзину
+                  </button>
+                  <button type="button" data-action="open-order-modal" data-order-subject="Заказ по карточке: ${escapeHtml(prod.title)} (${escapeHtml(prod.size)})" class="btn-outline-coffee px-6 py-3.5 text-xs">
+                    Уточнить / заказать
+                  </button>
+                  <button type="button" data-action="toggle-wishlist" data-id="${prod.id}" class="btn-outline-coffee px-4 py-3.5 text-xs">
+                    ${isWished ? '♥ В отложенных' : '♡ В отложенные'}
+                  </button>
+                </div>
+
+                <div class="bg-beigeSoft/60 border border-beige rounded-xl p-4 text-xs text-coffeeMuted space-y-1">
+                  <div>✦ Даем пожизненную гарантию на иконы</div>
+                  <div>✦ К каждому образу прилагается сертификат качества</div>
+                  <div>✦ Доставка по России • Контактный телефон: ${escapeHtml(WORKSHOP_INFO.phoneDisplay)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-14 pt-10 border-t border-beige">
+              <h2 class="font-serif text-3xl text-coffeeDark mb-6">Другие образы из каталога</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${related.map(renderProductCard).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAboutPage() {
+        return `
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="text-[11px] uppercase tracking-[0.2em] text-wine font-semibold">О нашей мастерской • Немного обо мне</div>
+                <h1 class="font-serif text-4xl sm:text-5xl text-coffeeDark">О нашей мастерской «К первообразу»</h1>
+                <p class="text-sm text-coffeeDark/90 leading-relaxed">
+                  ${escapeHtml(WORKSHOP_INFO.aboutText)}
+                </p>
+                <p class="text-xs text-coffeeMuted">
+                  ${escapeHtml(WORKSHOP_INFO.devNote)} Адрес: ${escapeHtml(WORKSHOP_INFO.address)}.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button type="button" data-action="open-order-modal" data-order-subject="Обращение в мастерскую «К первообразу»" class="btn-wine px-7 py-3 text-xs">
+                    ЗАКАЗАТЬ
+                  </button>
+                  <button type="button" data-action="nav" data-path="/catalog/" class="btn-outline-coffee px-6 py-3 text-xs">
+                    Перейти в магазин
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5">
+                ${renderPhotoSlot('Фото мастерской «К первообразу» или Ульяны Чуприк (слот для Tilda)', 'h-80', 'ФОТО МАСТЕРСКОЙ')}
+              </div>
+            </div>
+
+            <div>
+              <h2 class="font-serif text-3xl text-coffeeDark mb-5">Наши преимущества</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${ADVANTAGES.map((adv, idx) => `
+                  <div class="bg-ivoryLight border border-beige rounded-2xl p-6 space-y-2">
+                    <div class="text-xs font-semibold text-wine">0${idx + 1}</div>
+                    <h3 class="font-serif text-2xl text-coffeeDark">${escapeHtml(adv.title)}</h3>
+                    <p class="text-xs text-coffeeMuted leading-relaxed">${escapeHtml(adv.desc)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderDeliveryPage() {
+        return `
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <div class="max-w-3xl">
+              <div class="text-[11px] uppercase tracking-[0.2em] text-wine font-semibold mb-1">Доставка и условия работы</div>
+              <h1 class="font-serif text-4xl sm:text-5xl text-coffeeDark">Доставка и оплата</h1>
+              <p class="text-sm text-coffeeMuted mt-2 leading-relaxed">
+                Иконописная мастерская «К первообразу» (г. Брянск) осуществляет доставку рукописных икон и храмовых заказов по России с бережной защитной упаковкой, сертификатом качества и пожизненной гарантией.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-ivoryLight border border-beige rounded-2xl p-6 space-y-2">
+                <h2 class="font-serif text-2xl text-coffeeDark">Доставка по России</h2>
+                <p class="text-xs text-coffeeMuted leading-relaxed">
+                  Отправка из г. Брянска по всей России. Каждая икона упаковывается с защитой лика, золочения и углов доски.
+                </p>
+              </div>
+              <div class="bg-ivoryLight border border-beige rounded-2xl p-6 space-y-2">
+                <h2 class="font-serif text-2xl text-coffeeDark">Документы и гарантии</h2>
+                <p class="text-xs text-coffeeMuted leading-relaxed">
+                  Даем пожизненную гарантию на иконы. К каждому образу прилагается сертификат качества мастерской.
+                </p>
+              </div>
+              <div class="bg-ivoryLight border border-beige rounded-2xl p-6 space-y-2">
+                <h2 class="font-serif text-2xl text-coffeeDark">Согласование и оплата</h2>
+                <p class="text-xs text-coffeeMuted leading-relaxed">
+                  Условия оплаты и сроков согласуются индивидуально с заказчиком при оформлении заказа или по телефону ${escapeHtml(WORKSHOP_INFO.phoneDisplay)}.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-beigeSoft/70 border border-beige rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="text-xs text-coffeeDark">
+                <strong>Нужен расчет доставки или сроков написания?</strong> Свяжитесь с нами: ${escapeHtml(WORKSHOP_INFO.phoneDisplay)} или ${escapeHtml(WORKSHOP_INFO.email)}.
+              </div>
+              <button type="button" data-action="open-order-modal" data-order-subject="Вопрос по доставке и срокам" class="btn-wine px-6 py-3 text-xs">
+                ЗАКАЗАТЬ / УТОЧНИТЬ
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderContactsPage() {
+        return `
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.2em] text-wine font-semibold mb-1">Контакты</div>
+              <h1 class="font-serif text-4xl sm:text-5xl text-coffeeDark">Приезжайте к нам в мастерскую:</h1>
+              <p class="text-xs text-coffeeMuted mt-1.5">${escapeHtml(WORKSHOP_INFO.devNote)}</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-6 bg-ivoryLight border border-beige rounded-2xl p-6 sm:p-8 space-y-4 text-sm">
+                <div>
+                  <div class="text-xs text-coffeeMuted">Адрес мастерской:</div>
+                  <div class="font-semibold text-coffeeDark">${escapeHtml(WORKSHOP_INFO.address)}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-coffeeMuted">Руководитель мастерской:</div>
+                  <div class="font-semibold text-coffeeDark">${escapeHtml(WORKSHOP_INFO.owner)}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-coffeeMuted">Контактный телефон:</div>
+                  <a href="tel:${WORKSHOP_INFO.phoneRaw}" class="text-wine font-semibold hover:underline">${escapeHtml(WORKSHOP_INFO.phoneDisplay)}</a>
+                </div>
+                <div>
+                  <div class="text-xs text-coffeeMuted">Email:</div>
+                  <a href="mailto:${WORKSHOP_INFO.email}" class="text-wine font-medium hover:underline">${escapeHtml(WORKSHOP_INFO.email)}</a>
+                </div>
+                <div class="pt-2 flex flex-wrap gap-3">
+                  <button type="button" data-action="open-order-modal" data-order-subject="Сообщение со страницы Контакты" class="btn-wine px-6 py-3 text-xs">
+                    ЗАКАЗАТЬ
+                  </button>
+                  <button type="button" data-action="open-tilda-modal" class="btn-outline-coffee px-5 py-3 text-xs">
+                    Инструкция для Tilda
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                ${renderPhotoSlot('Карта или фото входа в мастерскую (г. Брянск, ул. Ульянова, д. 11)', 'h-80', 'СЛОТ КАРТЫ / ФОТО TILDA')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderWishlistPage() {
+        const wishedProducts = PRODUCTS.filter((p) => state.wishlist.includes(p.id));
+        return `
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <h1 class="font-serif text-4xl sm:text-5xl text-coffeeDark mb-2">Отложенные иконы</h1>
+            <p class="text-xs text-coffeeMuted mb-8">Образы, которые вы отметили для сравнения или заказа.</p>
+            ${wishedProducts.length === 0 ? `
+              <div class="bg-ivoryLight border border-beige rounded-2xl p-10 text-center space-y-4">
+                <p class="font-serif text-2xl text-coffeeDark">Список отложенных пока пуст</p>
+                <button type="button" data-action="nav" data-path="/catalog/" class="btn-wine px-6 py-2.5 text-xs">Перейти в магазин</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${wishedProducts.map(renderProductCard).join('')}
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      function renderApp() {
+        renderBreadcrumbs();
+        const root = document.getElementById('app-root');
+        if (!root) return;
+
+        let html = '';
+        if (state.path === '/') {
+          html = renderHomePage();
+        } else if (state.path === '/catalog/') {
+          html = renderCatalogPage('all');
+        } else if (state.path.startsWith('/category/')) {
+          const slug = state.path.replace('/category/', '').replace(/\/$/, '');
+          html = renderCatalogPage(slug);
+        } else if (state.path.startsWith('/product/')) {
+          const id = state.path.replace('/product/', '').replace(/\/$/, '');
+          html = renderProductPage(id);
+        } else if (state.path === '/o-masterskoj/') {
+          html = renderAboutPage();
+        } else if (state.path === '/dostavka-i-oplata/') {
+          html = renderDeliveryPage();
+        } else if (state.path === '/kontakty/') {
+          html = renderContactsPage();
+        } else if (state.path === '/izbrannoe/') {
+          html = renderWishlistPage();
+        } else {
+          html = renderHomePage();
+        }
+
+        root.innerHTML = html;
+
+        // Подсветка активного пункта меню
+        document.querySelectorAll('.nav-link[data-nav-path]').forEach((btn) => {
+          const navPath = btn.getAttribute('data-nav-path');
+          const active =
+            (navPath === '/' && state.path === '/') ||
+            (navPath === '/catalog/' && (state.path === '/catalog/' || state.path.startsWith('/category/') || state.path.startsWith('/product/'))) ||
+            navPath === state.path;
+          btn.classList.toggle('text-wine', active);
+          btn.classList.toggle('font-semibold', active);
+        });
+
+        // Привязка обработчиков форм на текущей странице
+        const homeForm = document.getElementById('home-contact-form');
+        if (homeForm) {
+          homeForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const status = document.getElementById('home-contact-status');
+            if (status) {
+              status.textContent = 'Спасибо! Ваша заявка отправлена. Мы свяжемся с вами по указанным контактам.';
+              status.classList.remove('hidden');
+            }
+            homeForm.reset();
+            showToast('Форма отправлена');
+          });
+        }
+
+        const searchInput = document.getElementById('catalog-search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', function (e) {
+            state.searchQuery = e.target.value || '';
+            renderApp();
+            const restored = document.getElementById('catalog-search-input');
+            if (restored) {
+              restored.focus();
+              restored.setSelectionRange(restored.value.length, restored.value.length);
+            }
+          });
+        }
+
+        const goldCheckbox = document.getElementById('catalog-gold-checkbox');
+        if (goldCheckbox) {
+          goldCheckbox.addEventListener('change', function (e) {
+            state.onlyGold = Boolean(e.target.checked);
+            renderApp();
+          });
+        }
+      }
+
+      // =========================================================================
+      // 8. ЗАПОЛНЕНИЕ ВЫПАДАЮЩИХ МЕНЮ И ПОДВАЛА КАТЕГОРИЙ
+      // =========================================================================
+      function populateCategoryLists() {
+        const dd = document.getElementById('header-dropdown-categories');
+        const mob = document.getElementById('mobile-categories-list');
+        const foot = document.getElementById('footer-categories-list');
+
+        if (dd) {
+          dd.innerHTML = CATEGORIES.map((c) => `
+            <button type="button" data-action="open-category" data-slug="${c.slug}" class="w-full text-left px-3 py-2 rounded-lg hover:bg-beigeSoft text-xs flex items-center justify-between gap-2 cursor-pointer">
+              <span class="font-medium text-coffeeDark">${escapeHtml(c.name)}</span>
+              <span class="text-[10px] text-coffeeMuted">${escapeHtml(c.priceLabel)}</span>
+            </button>
+          `).join('');
+        }
+
+        if (mob) {
+          mob.innerHTML = CATEGORIES.map((c) => `
+            <button type="button" data-action="open-category" data-slug="${c.slug}" class="text-left py-1.5 px-2 rounded hover:bg-beigeSoft text-coffeeDark flex justify-between cursor-pointer">
+              <span>${escapeHtml(c.name)}</span>
+              <span class="text-coffeeMuted">${escapeHtml(c.priceLabel)}</span>
+            </button>
+          `).join('');
+        }
+
+        if (foot) {
+          foot.innerHTML = CATEGORIES.map((c) => `
+            <li>
+              <button type="button" data-action="open-category" data-slug="${c.slug}" class="hover:text-beige transition text-left cursor-pointer">
+                ${escapeHtml(c.name)}
+              </button>
+            </li>
+          `).join('');
+        }
+      }
+
+      // =========================================================================
+      // 9. ЕДИНЫЙ ДЕЛЕГИРОВАННЫЙ ОБРАБОТЧИК КЛИКОВ И ФОРМ
+      // =========================================================================
+      document.addEventListener('click', function (e) {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+
+        const action = target.getAttribute('data-action');
+        if (!action) return;
+
+        if (action === 'nav') {
+          const path = target.getAttribute('data-path') || '/';
+          navigateTo(path);
+        } else if (action === 'open-category') {
+          const slug = target.getAttribute('data-slug') || 'all';
+          state.selectedCategory = slug;
+          navigateTo('/category/' + slug + '/', slug);
+        } else if (action === 'filter-category') {
+          const slug = target.getAttribute('data-slug') || 'all';
+          state.selectedCategory = slug;
+          state.path = slug === 'all' ? '/catalog/' : '/category/' + slug + '/';
+          renderApp();
+        } else if (action === 'reset-catalog-filters') {
+          state.selectedCategory = 'all';
+          state.searchQuery = '';
+          state.onlyGold = false;
+          state.path = '/catalog/';
+          renderApp();
+          showToast('Фильтры сброшены');
+        } else if (action === 'add-to-cart') {
+          const id = target.getAttribute('data-id');
+          addToCart(id);
+        } else if (action === 'toggle-wishlist') {
+          const id = target.getAttribute('data-id');
+          toggleWishlist(id);
+        } else if (action === 'open-cart') {
+          openCart();
+        } else if (action === 'close-cart') {
+          closeCart();
+        } else if (action === 'cart-inc') {
+          const idx = Number(target.getAttribute('data-index'));
+          changeCartQty(idx, 1);
+        } else if (action === 'cart-dec') {
+          const idx = Number(target.getAttribute('data-index'));
+          changeCartQty(idx, -1);
+        } else if (action === 'cart-remove') {
+          const idx = Number(target.getAttribute('data-index'));
+          removeCartItem(idx);
+        } else if (action === 'open-order-modal') {
+          const subj = target.getAttribute('data-order-subject') || '';
+          const commentField = document.getElementById('order-modal-comment');
+          if (commentField && subj) commentField.value = subj;
+          openOrderModal(subj);
+        } else if (action === 'close-order-modal') {
+          closeOrderModal();
+        } else if (action === 'open-tilda-modal') {
+          openTildaModal();
+        } else if (action === 'close-tilda-modal') {
+          closeTildaModal();
+        } else if (action === 'open-privacy-modal') {
+          openPrivacyModal();
+        } else if (action === 'close-privacy-modal') {
+          closePrivacyModal();
+        } else if (action === 'toggle-mobile-menu') {
+          const menu = document.getElementById('mobile-menu');
+          if (menu) menu.classList.toggle('hidden');
+        } else if (action === 'download-csv') {
+          exportProductsCsv();
+        } else if (action === 'download-seo') {
+          exportSeoTxt();
+        } else if (action === 'copy-tilda-guide') {
+          copyTildaGuide();
+        }
+      });
+
+      const orderModalForm = document.getElementById('order-modal-form');
+      if (orderModalForm) {
+        orderModalForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const formEl = document.getElementById('order-modal-form');
+          const successEl = document.getElementById('order-modal-success');
+          if (formEl) formEl.classList.add('hidden');
+          if (successEl) successEl.classList.remove('hidden');
+          orderModalForm.reset();
+          showToast('Заявка отправлена');
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeCart();
+          closeOrderModal();
+          closeTildaModal();
+          closePrivacyModal();
+        }
+      });
+
+      // Инициализация
+      populateCategoryLists();
+      updateHeaderBadges();
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
